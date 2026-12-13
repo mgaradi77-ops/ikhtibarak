@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="منصة اختبارك التعليمية للمراجعة والاختبارات">
+    <title>اختبارك | منصة المراجعة والاختبارات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <header class="top-panel">
+        <div class="top-actions">
+            <button class="icon-btn" id="shareBtn" aria-label="مشاركة المنصة" title="مشاركة">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <path d="M8.7 10.7l6.6-4.4M8.7 13.3l6.6 4.4"/>
+                </svg>
+            </button>
+            <button class="more-btn" id="moreBtn"><span>⊞</span> المزيد</button>
+            <button class="account-btn" id="accountBtn">
+                <span id="studentNumber">@طالب</span>
+                <span class="graduation-cap">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/><path d="M22 9v6"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <div class="announcement" id="announcement">
+            <span class="announcement-mark">✦</span>
+            <strong>اختبر معلوماتك، وارتقِ بمستواك الدراسي</strong>
+            <span class="announcement-arrow">‹</span>
+        </div>
+    </header>
+
+    <section class="student-panel">
+        <div class="university">
+            <span class="online-dot"></span>
+            <span id="universityName">جامعة صنعاء</span>
+            <span class="slash">/</span>
+            <span id="collegeName">كلية الشريعة والقانون</span>
+            <span class="slash">/</span>
+            <span class="level-name" id="levelName">المستوى الرابع</span>
+        </div>
+        <div class="student-path">
+            <div class="path-text">
+                <strong>مسارك الدراسي</strong>
+                <span>المقررات والاختبارات الخاصة بمستواك</span>
+            </div>
+            <button class="edit-btn" id="editPath"><span>⚙</span> تغيير المسار</button>
+        </div>
+    </section>
+
+    <main class="content">
+
+        <!-- الصفحة الرئيسية -->
+        <section class="page-section active" id="homePage" data-section="home">
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="welcome-label">منصتك التعليمية</span>
+                    <h1>أهلاً بك في اختبارك</h1>
+                    <p>اختر مقررك الدراسي وابدأ المراجعة والاختبارات.</p>
+                </div>
+                <div class="welcome-symbol">✦</div>
+            </div>
+
+            <section class="content-section">
+                <div class="section-title">
+                    <div>
+                        <span class="section-kicker">تعلم وتدرّب</span>
+                        <h2>المقررات الدراسية</h2>
+                    </div>
+                    <span class="title-line"></span>
+                </div>
+                <div class="subjects" id="subjects">
+                    <div class="empty-state">جارٍ تحميل المقررات...</div>
+                </div>
+            </section>
+        </section>
+
+        <!-- صفحة تفاصيل المادة -->
+        <section class="page-section" id="subjectPage" data-section="subject">
+            <div class="subject-detail-header">
+                <button class="detail-back" id="backToSubjects" aria-label="العودة إلى المقررات">→</button>
+                <div class="subject-detail-title">
+                    <span class="section-kicker">المقرر الدراسي</span>
+                    <h2 id="detailSubjectName">اسم المادة</h2>
+                    <p id="detailSubjectDescription">تفاصيل المقرر الدراسي</p>
+                </div>
+            </div>
+
+            <div class="detail-dashboard">
+                <div class="detail-main-stat">
+                    <strong id="detailQuestionCount">—</strong>
+                    <span>أسئلة المادة</span>
+                    <small>إجمالي الأسئلة المتاحة</small>
+                </div>
+                <button class="detail-option" data-detail-action="questions"><span class="detail-icon cyan">▣</span><strong>صندوق الأسئلة</strong></button>
+                <button class="detail-option" data-detail-action="results"><span class="detail-icon green">▥</span><strong>النتائج</strong></button>
+                <button class="detail-option" data-detail-action="previous"><span class="detail-icon blue">▰</span><strong>نماذج سابقة</strong></button>
+                <button class="detail-option" data-detail-action="practice"><span class="detail-icon purple">⚗</span><strong>أسئلة تجريبية</strong></button>
+                <button class="detail-option" data-detail-action="requests"><span class="detail-icon red">●</span><strong>طلبات المراجعة</strong></button>
+            </div>
+
+            <div class="detail-progress">
+                <div class="progress-heading">
+                    <strong>التقدم الكلي</strong>
+                    <span id="detailProgressText">0% مكتمل</span>
+                </div>
+                <div class="progress-track">
+                    <div id="detailProgressBar"></div>
+                </div>
+            </div>
+
+            <section class="detail-exams">
+                <div class="section-title">
+                    <div>
+                        <span class="section-kicker">تدرّب واختبر نفسك</span>
+                        <h2>الاختبارات المتاحة</h2>
+                    </div>
+                    <span class="title-line"></span>
+                </div>
+                <div id="detailExamList">
+                    <div class="empty-state">لا توجد اختبارات متاحة حالياً.</div>
+                </div>
+            </section>
+        </section>
+
+        <!-- صفحة المراجعة -->
+        <section class="page-section" id="reviewPage" data-section="review">
+            <div class="page-heading">
+                <span class="section-kicker">راجع معلوماتك</span>
+                <h2>المراجعة الدراسية</h2>
+                <p>اختر المقرر الذي تريد مراجعته.</p>
+            </div>
+            <div id="reviewSubjects" class="subjects">
+                <div class="empty-state">جارٍ تحميل المقررات...</div>
+            </div>
+        </section>
+
+        <!-- صفحة النتائج -->
+        <section class="page-section" id="resultsPage" data-section="results">
+            <div class="page-heading">
+                <span class="section-kicker">تقدمك الدراسي</span>
+                <h2>نتائج الاختبارات</h2>
+                <p>يمكنك متابعة نتائج محاولاتك بعد إتمام الاختبارات.</p>
+            </div>
+            <div class="results-summary">
+                <div class="result-summary-card">
+                    <span>عدد المحاولات</span>
+                    <strong id="attemptsTotal">0</strong>
+                </div>
+                <div class="result-summary-card">
+                    <span>متوسط الدرجات</span>
+                    <strong id="averageScore">—</strong>
+                </div>
+            </div>
+            <div id="resultsList" class="results-list">
+                <div class="empty-state">لا توجد نتائج مسجلة حتى الآن.</div>
+            </div>
+        </section>
+
+        <!-- التعليمات -->
+        <section class="page-section" id="instructionsPage" data-section="instructions">
+            <div class="page-heading">
+                <span class="section-kicker">دليل الاستخدام</span>
+                <h2>تعليمات المنصة</h2>
+                <p>تعرف على طريقة الاستفادة من خدمات اختبارك.</p>
+            </div>
+            <div class="instruction-card">
+                <span>01</span>
+                <div>
+                    <strong>اختيار المسار الدراسي</strong>
+                    <p>حدد الكلية والمستوى الدراسي المناسب.</p>
+                </div>
+            </div>
+            <div class="instruction-card">
+                <span>02</span>
+                <div>
+                    <strong>اختيار المقرر</strong>
+                    <p>اضغط على المادة لفتح صفحتها وخدماتها.</p>
+                </div>
+            </div>
+            <div class="instruction-card">
+                <span>03</span>
+                <div>
+                    <strong>إجراء الاختبار</strong>
+                    <p>اختر الاختبار وأجب عن الأسئلة ثم أرسل إجاباتك.</p>
+                </div>
+            </div>
+            <div class="instruction-card">
+                <span>04</span>
+                <div>
+                    <strong>متابعة النتائج</strong>
+                    <p>راجع درجاتك وأداءك بعد حفظ نتائج الاختبارات.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- المزيد -->
+        <section class="page-section" id="morePage" data-section="more">
+            <div class="page-heading">
+                <span class="section-kicker">خيارات إضافية</span>
+                <h2>المزيد</h2>
+                <p>إعدادات وخدمات منصة اختبارك.</p>
+            </div>
+            <button class="settings-row" id="moreAccount">
+                <span>♙</span>
+                <div><strong>حساب الطالب</strong><small>بيانات الحساب والمسار</small></div>
+                <b>‹</b>
+            </button>
+            <button class="settings-row" id="morePath">
+                <span>⚙</span>
+                <div><strong>تغيير المسار الدراسي</strong><small>تحديث المستوى الدراسي</small></div>
+                <b>‹</b>
+            </button>
+            <button class="settings-row" id="moreShare">
+                <span>↗</span>
+                <div><strong>مشاركة المنصة</strong><small>شارك رابط اختبارك</small></div>
+                <b>‹</b>
+            </button>
+            <button class="settings-row" id="moreInstructions">
+                <span>▣</span>
+                <div><strong>التعليمات</strong><small>دليل استخدام المنصة</small></div>
+                <b>‹</b>
+            </button>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-page="home" aria-current="page">
+            <span>⌂</span><strong>الرئيسية</strong>
+        </button>
+        <button class="nav-item" data-page="review">
+            <span>◧</span><strong>المراجعة</strong>
+        </button>
+        <button class="nav-item" data-page="results">
+            <span>▥</span><strong>النتائج</strong>
+        </button>
+        <button class="nav-item" data-page="instructions">
+            <span>▣</span><strong>التعليمات</strong>
+        </button>
+        <button class="nav-item" data-page="more">
+            <span>⊞</span><strong>المزيد</strong>
+        </button>
+    </nav>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
